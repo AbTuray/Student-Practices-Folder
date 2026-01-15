@@ -6,6 +6,8 @@ import org.springframework.web.bind.annotation.*;
 import raystech.demo.model.ParentInformation;
 import raystech.demo.service.ParentManager;
 
+import java.util.List;
+
 @RestController
 @CrossOrigin(origins = "http://localhost:4200")
 @RequestMapping("/parents/api")
@@ -50,6 +52,15 @@ public class ParentController {
             return ResponseEntity.ok(parent);
         } catch (Exception e) {
             throw  new RuntimeException("Failed to retrieve parent: " + e.getMessage());
+        }
+    }
+
+    @RequestMapping(value = "/list/parents", method = RequestMethod.GET)
+    public ResponseEntity<List<ParentInformation>> getAllParents(){
+        try{
+            return ResponseEntity.ok(parentManager.listAllParents());
+        } catch (Exception e) {
+            throw  new RuntimeException("Failed to retrieve parents: " + e.getMessage());
         }
     }
 }

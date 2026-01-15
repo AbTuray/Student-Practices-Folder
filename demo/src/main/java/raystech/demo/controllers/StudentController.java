@@ -53,4 +53,14 @@ public class StudentController {
             throw  new RuntimeException("Failed to retrieve students: " + e.getMessage());
         }
     }
+
+    @RequestMapping(value = "/get/student/{id}", method = RequestMethod.GET)
+    public ResponseEntity<StudentInformation> getStudentById(@PathVariable Long id) {
+        try{
+            StudentInformation student = studentManager.getStudentById(id);
+            return ResponseEntity.ok(student);
+        } catch (Exception e) {
+            throw  new RuntimeException("Failed to retrieve student: " + e.getMessage());
+        }
+    }
 }
